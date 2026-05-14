@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apicultura &amp; Agricultura</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html { height: 100%; }
+    body { height: 100%; margin: 0; font-family: 'Outfit', sans-serif; }
+
+    .font-display { font-family: 'DM Serif Display', serif; }
+
+    /* Hex pattern background */
+    .hex-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23d4a017' fill-opacity='0.06'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Animated bee */
+    @keyframes beeFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(12px, -8px) rotate(3deg); }
+      50% { transform: translate(-5px, -15px) rotate(-2deg); }
+      75% { transform: translate(-10px, -5px) rotate(1deg); }
+    }
+    .bee-float { animation: beeFloat 6s ease-in-out infinite; }
+    .bee-float-2 { animation: beeFloat 8s ease-in-out 1s infinite; }
+    .bee-float-3 { animation: beeFloat 7s ease-in-out 2.5s infinite; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease-out forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.9s; }
+
+    @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.3); }
+      50% { box-shadow: 0 0 20px 8px rgba(212, 160, 23, 0.15); }
+    }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+    .benefit-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.6s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Counter animation */
+    .counter { display: inline-block; min-width: 2ch; }
+
+    /* Tab active */
+    .tab-btn { transition: all 0.3s; }
+    .tab-btn.active { border-bottom: 3px solid; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeUp 0.4s ease-out; }
+
+    /* Smooth scrolling */
+    html { scroll-behavior: smooth; }
+
+    .honeycomb-icon {
+      width: 64px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="w-full min-h-full hex-bg" style="background-color: #faf6ed;"><!-- Floating Bees -->
+   <div class="fixed pointer-events-none z-10" style="top:10%; left:8%;"><span class="bee-float inline-block text-3xl">🐝</span>
+   </div>
+   <div class="fixed pointer-events-none z-10" style="top:35%; right:12%;"><span class="bee-float-2 inline-block text-2xl">🐝</span>
+   </div>
+   <div class="fixed pointer-events-none z-10" style="top:65%; left:15%;"><span class="bee-float-3 inline-block text-xl">🐝</span>
+   </div><!-- HERO -->
+   <header class="relative overflow-hidden px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
+    <div class="max-w-4xl mx-auto relative z-10">
+     <div class="fade-up flex justify-center mb-6">
+      <div class="honeycomb-icon text-3xl" style="background-color: #d4a017;">
+       🍯
+      </div>
+     </div>
+     <h1 id="heroTitle" class="font-display text-4xl md:text-6xl lg:text-7xl fade-up delay-1" style="color: #2d2a1e;">Abelhas &amp; Agricultura</h1>
+     <p id="heroSubtitle" class="mt-5 text-lg md:text-xl max-w-2xl mx-auto fade-up delay-2" style="color: #6b6347;">A simbiose que alimenta o mundo</p><a href="#beneficios" id="ctaBtn" class="inline-flex items-center gap-2 mt-8 px-8 py-3.5 rounded-full text-white font-semibold text-lg transition-all hover:scale-105 pulse-glow fade-up delay-3" style="background-color: #d4a017;"> <span id="ctaText">Comece a Integrar</span> <i data-lucide="arrow-down" style="width:20px; height:20px;"></i> </a>
+    </div>
+   </header><!-- STATS -->
+   <section class="px-6 pb-16">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+     <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="75">0</span>%
+      </div>
+      <p id="statPollination" class="mt-3" style="color: #6b6347;">das culturas dependem de polinizadores</p>
+     </div>
+     <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="30">0</span>%
+      </div>
+      <p id="statProductivity" class="mt-3" style="color: #6b6347;">aumento médio na produtividade</p>
+     </div>
+     <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="170">0</span>k
+      </div>
+      <p id="statBiodiversity" class="mt-3" style="color: #6b6347;">espécies de plantas polinizadas por abelhas</p>
+     </div>
+    </div>
+   </section><!-- BENEFITS -->
+   <section id="beneficios" class="px-6 py-16">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="font-display text-3xl md:text-4xl text-center reveal" style="color: #2d2a1e;">Benefícios da Integração</h2>
+     <p class="text-center mt-3 mb-12 reveal" style="color: #6b6347;">Clique nos cartões para saber mais</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Card 1 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         🌻
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Polinização</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">Abelhas aumentam a taxa de polinização, gerando frutos maiores e mais uniformes.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Culturas como maçã, melão, café e girassol podem ter ganhos de até 40% na produtividade quando colmeias são posicionadas estrategicamente. A polinização cruzada também melhora a qualidade genética das sementes.
+       </div>
+      </div><!-- Card 2 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         💰
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Renda Extra</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">Mel, cera, própolis e pólen criam uma fonte de receita diversificada para o agricultor.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Um apiário com 20 colmeias pode gerar mais de R$ 30.000/ano em produtos apícolas, além da valorização dos serviços de polinização, que podem ser comercializados para propriedades vizinhas.
+       </div>
+      </div><!-- Card 3 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         🌿
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Biodiversidade</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">A presença de abelhas estimula a diversidade de plantas e insetos benéficos.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Propriedades com apiários apresentam 35% mais espécies de plantas nativas e maior presença de inimigos naturais de pragas, reduzindo a necessidade de defensivos químicos.
+       </div>
+      </div><!-- Card 4 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         🌍
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Sustentabilidade</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">Apicultura integrada reduz o uso de agrotóxicos e promove práticas ecológicas.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Agricultores que adotam apicultura passam a utilizar manejos de baixo impacto, resultando em solos mais saudáveis e menor contaminação de recursos hídricos.
+       </div>
+      </div><!-- Card 5 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         🍎
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Qualidade</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">Frutos polinizados por abelhas são maiores, mais doces e com maior tempo de prateleira.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Estudos demonstram que morangos polinizados por abelhas têm 12% mais peso, 22% maior teor de açúcar e permanecem firmes por até 3 dias a mais após a colheita.
+       </div>
+      </div><!-- Card 6 -->
+      <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
+         🧑‍🌾
+        </div>
+        <h3 class="font-semibold text-lg" style="color: #2d2a1e;">Agricultura Familiar</h3>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #6b6347;">Baixo investimento inicial e alta viabilidade para pequenas propriedades rurais.</p>
+       <div class="card-detail hidden mt-4 pt-4 text-sm leading-relaxed" style="border-top: 1px solid #e8dfc4; color: #8a7e5e;">
+        Com menos de R$ 5.000 é possível iniciar um apiário com 5 colmeias. A apicultura não exige grandes áreas e pode ser conduzida por toda a família, incluindo idosos e jovens.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- INTERACTIVE: How it works tabs -->
+   <section class="px-6 py-16">
+    <div class="max-w-4xl mx-auto reveal">
+     <h2 class="font-display text-3xl md:text-4xl text-center mb-10" style="color: #2d2a1e;">Como Funciona</h2>
+     <div class="flex justify-center gap-2 mb-8 flex-wrap"><button class="tab-btn active px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #d4a017; border-bottom-color: #d4a017;" data-tab="tab1" onclick="switchTab('tab1', this)"> 🏡 Preparação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab2" onclick="switchTab('tab2', this)"> 📦 Instalação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab3" onclick="switchTab('tab3', this)"> 🔄 Manejo </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab4" onclick="switchTab('tab4', this)"> 🍯 Colheita </button>
+     </div>
+     <div class="rounded-2xl p-8 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <div id="tab1" class="tab-content active">
+       <div class="flex items-start gap-4"><span class="text-4xl">🏡</span>
+        <div>
+         <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Preparação do Terreno</h3>
+         <ul class="space-y-2 text-sm" style="color: #6b6347;">
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Escolha um local com sombra parcial, longe de áreas de grande circulação</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Garanta fonte de água limpa a menos de 500m</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Plante espécies melíferas como eucalipto, laranjeira e alfafa</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Reduza ou elimine agrotóxicos na área do apiário</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div id="tab2" class="tab-content">
+       <div class="flex items-start gap-4"><span class="text-4xl">📦</span>
+        <div>
+         <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Instalação das Colmeias</h3>
+         <ul class="space-y-2 text-sm" style="color: #6b6347;">
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Posicione colmeias a 200-300m da lavoura principal</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Eleve as colmeias 40-50cm do solo com cavaletes</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Oriente a entrada para leste (sol da manhã)</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Mantenha distância mínima de 2m entre colmeias</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div id="tab3" class="tab-content">
+       <div class="flex items-start gap-4"><span class="text-4xl">🔄</span>
+        <div>
+         <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Manejo Integrado</h3>
+         <ul class="space-y-2 text-sm" style="color: #6b6347;">
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Realize revisões quinzenais no apiário</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Sincronize o calendário de florada com o plantio</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Aplique defensivos apenas à noite, quando abelhas estão na colmeia</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Monitore a saúde das colônias e controle pragas naturalmente</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div id="tab4" class="tab-content">
+       <div class="flex items-start gap-4"><span class="text-4xl">🍯</span>
+        <div>
+         <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Colheita e Comercialização</h3>
+         <ul class="space-y-2 text-sm" style="color: #6b6347;">
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Colha mel quando os favos estiverem 80% operculados</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Processe em local higiênico com registro sanitário</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Diversifique: mel, própolis, pólen, cera e geleia real</li>
+          <li class="flex items-start gap-2"><i data-lucide="check-circle" style="width:16px; height:16px; color:#d4a017; flex-shrink:0; margin-top:2px;"></i>Venda direta em feiras, cooperativas ou e-commerce</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- INTERACTIVE CALCULATOR -->
+   <section class="px-6 py-16">
+    <div class="max-w-2xl mx-auto reveal">
+     <h2 class="font-display text-3xl md:text-4xl text-center mb-3" style="color: #2d2a1e;">Simulador de Ganhos</h2>
+     <p class="text-center mb-10" style="color: #6b6347;">Descubra o potencial da integração na sua propriedade</p>
+     <div class="rounded-2xl p-8 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <div class="space-y-6">
+       <div><label for="hives" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Número de colmeias: <span id="hivesVal" class="font-bold" style="color: #d4a017;">10</span> </label> <input type="range" id="hives" min="1" max="100" value="10" class="w-full accent-amber-600" oninput="calculate()">
+       </div>
+       <div><label for="area" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Área cultivada (hectares): <span id="areaVal" class="font-bold" style="color: #d4a017;">5</span> </label> <input type="range" id="area" min="1" max="200" value="5" class="w-full accent-amber-600" oninput="calculate()">
+       </div>
+       <div class="grid grid-cols-2 gap-4 pt-4" style="border-top: 1px solid #e8dfc4;">
+        <div class="rounded-xl p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+         <p class="text-xs font-medium mb-1" style="color: #6b6347;">Produção de mel/ano</p>
+         <p class="text-2xl font-bold font-display" style="color: #d4a017;"><span id="honeyProd">250</span> kg</p>
+        </div>
+        <div class="rounded-xl p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+         <p class="text-xs font-medium mb-1" style="color: #6b6347;">Receita estimada</p>
+         <p class="text-2xl font-bold font-display" style="color: #d4a017;">R$ <span id="revenue">12.500</span></p>
+        </div>
+        <div class="rounded-xl p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+         <p class="text-xs font-medium mb-1" style="color: #6b6347;">Ganho na lavoura</p>
+         <p class="text-2xl font-bold font-display" style="color: #d4a017;">+<span id="cropGain">25</span>%</p>
+        </div>
+        <div class="rounded-xl p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+         <p class="text-xs font-medium mb-1" style="color: #6b6347;">Retorno em</p>
+         <p class="text-2xl font-bold font-display" style="color: #d4a017;"><span id="returnTime">8</span> meses</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="px-6 py-10 text-center" style="border-top: 1px solid #e8dfc4;">
+    <p class="text-sm" style="color: #8a7e5e;">🐝 Apicultura e Agricultura — juntas por um futuro mais doce e sustentável</p>
+   </footer>
+  </div>
+  <script>
+  // --- Element SDK ---
+  const defaultConfig = {
+    background_color: '#faf6ed',
+    surface_color: '#fffdf5',
+    text_color: '#2d2a1e',
+    primary_action_color: '#d4a017',
+    secondary_action_color: '#6b6347',
+    font_family: 'Outfit',
+    font_size: 16,
+    hero_title: 'Abelhas & Agricultura',
+    hero_subtitle: 'A simbiose que alimenta o mundo',
+    stat_pollination: 'das culturas dependem de polinizadores',
+    stat_productivity: 'aumento médio na produtividade',
+    stat_biodiversity: 'espécies de plantas polinizadas por abelhas',
+    cta_text: 'Comece a Integrar'
+  };
+
+  function applyConfig(config) {
+    const c = key => config[key] || defaultConfig[key];
+    const font = c('font_family');
+    const baseSize = c('font_size');
+    const bg = c('background_color');
+    const surface = c('surface_color');
+    const text = c('text_color');
+    const primary = c('primary_action_color');
+    const secondary = c('secondary_action_color');
+
+    // Background
+    document.getElementById('app').style.backgroundColor = bg;
+
+    // Text
+    document.querySelectorAll('[style*="color: #2d2a1e"], h1, h2, h3').forEach(el => {
+      if (el.closest('.card-detail')) return;
+      el.style.color = text;
+    });
+    document.querySelectorAll('[style*="color: #6b6347"]').forEach(el => el.style.color = secondary);
+
+    // Surface cards
+    document.querySelectorAll('.benefit-card, .tab-content, [style*="background-color: #fffdf5"]').forEach(el => {
+      el.style.backgroundColor = surface;
+    });
+
+    // Primary action
+    document.getElementById('ctaBtn').style.backgroundColor = primary;
+    document.querySelectorAll('.counter').forEach(el => el.closest('div').style.color = primary);
+    document.querySelectorAll('[style*="color:#d4a017"], [style*="color: #d4a017"]').forEach(el => el.style.color = primary);
+    document.querySelectorAll('[style*="background-color: rgba(212,160,23"]').forEach(el => {
+      const r = parseInt(primary.slice(1,3),16);
+      const g = parseInt(primary.slice(3,5),16);
+      const b = parseInt(primary.slice(5,7),16);
+      el.style.backgroundColor = `rgba(${r},${g},${b},0.08)`;
+    });
+    document.querySelectorAll('.honeycomb-icon').forEach(el => el.style.backgroundColor = primary);
+
+    // Fonts
+    document.body.style.fontFamily = `${font}, Outfit, sans-serif`;
+    document.querySelectorAll('.font-display').forEach(el => {
+      el.style.fontFamily = `${font}, DM Serif Display, serif`;
+    });
+
+    // Font size
+    const el = (id) => document.getElementById(id);
+    if (el('heroTitle')) el('heroTitle').style.fontSize = `${baseSize * 3.5}px`;
+    if (el('heroSubtitle')) el('heroSubtitle').style.fontSize = `${baseSize * 1.25}px`;
+
+    // Text content
+    if (el('heroTitle')) el('heroTitle').textContent = c('hero_title');
+    if (el('heroSubtitle')) el('heroSubtitle').textContent = c('hero_subtitle');
+    if (el('statPollination')) el('statPollination').textContent = c('stat_pollination');
+    if (el('statProductivity')) el('statProductivity').textContent = c('stat_productivity');
+    if (el('statBiodiversity')) el('statBiodiversity').textContent = c('stat_biodiversity');
+    if (el('ctaText')) el('ctaText').textContent = c('cta_text');
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: v => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || defaultConfig.font_family,
+        set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || defaultConfig.font_size,
+        set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['hero_title', config.hero_title || defaultConfig.hero_title],
+      ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ['stat_pollination', config.stat_pollination || defaultConfig.stat_pollination],
+      ['stat_productivity', config.stat_productivity || defaultConfig.stat_productivity],
+      ['stat_biodiversity', config.stat_biodiversity || defaultConfig.stat_biodiversity],
+      ['cta_text', config.cta_text || defaultConfig.cta_text],
+    ])
+  });
+
+  // --- Card toggle ---
+  function toggleCard(card) {
+    const detail = card.querySelector('.card-detail');
+    detail.classList.toggle('hidden');
+  }
+
+  // --- Tabs ---
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.style.color = '#6b6347';
+      b.style.borderBottomColor = 'transparent';
+    });
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    btn.style.color = '#d4a017';
+    btn.style.borderBottomColor = '#d4a017';
+    lucide.createIcons();
+  }
+
+  // --- Calculator ---
+  function calculate() {
+    const hives = parseInt(document.getElementById('hives').value);
+    const area = parseInt(document.getElementById('area').value);
+    document.getElementById('hivesVal').textContent = hives;
+    document.getElementById('areaVal').textContent = area;
+
+    const honey = hives * 25;
+    const rev = honey * 50;
+    const gain = Math.min(Math.round(15 + (hives / area) * 5), 45);
+    const ret = Math.max(Math.round(12 - hives * 0.08), 3);
+
+    document.getElementById('honeyProd').textContent = honey.toLocaleString('pt-BR');
+    document.getElementById('revenue').textContent = rev.toLocaleString('pt-BR');
+    document.getElementById('cropGain').textContent = gain;
+    document.getElementById('returnTime').textContent = ret;
+  }
+
+  // --- Scroll reveal ---
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // --- Counter animation ---
+  function animateCounters() {
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      let current = 0;
+      const step = Math.ceil(target / 40);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(interval); }
+        counter.textContent = current;
+      }, 30);
+    });
+  }
+  setTimeout(animateCounters, 600);
+
+  // Init Lucide
+  lucide.createIcons();
+  calculate();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fba7cdb9342de69',t:'MTc3ODc2Nzg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
