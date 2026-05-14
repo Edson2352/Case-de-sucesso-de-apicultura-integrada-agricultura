@@ -83,12 +83,16 @@
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
  <body class="h-full overflow-auto">
-  <div id="app" class="w-full min-h-full hex-bg" style="background-color: #faf6ed;"><!-- Floating Bees -->
-   <div class="fixed pointer-events-none z-10" style="top:10%; left:8%;"><span class="bee-float inline-block text-3xl">🐝</span>
+  <div id="app" class="w-full min-h-full hex-bg" style="background-color: #faf6ed;">
+   <!-- Floating Bees -->
+   <div class="fixed pointer-events-none z-10" style="top:10%; left:8%;">
+    <span class="bee-float inline-block text-3xl">🐝</span>
    </div>
-   <div class="fixed pointer-events-none z-10" style="top:35%; right:12%;"><span class="bee-float-2 inline-block text-2xl">🐝</span>
+   <div class="fixed pointer-events-none z-10" style="top:35%; right:12%;">
+    <span class="bee-float-2 inline-block text-2xl">🐝</span>
    </div>
-   <div class="fixed pointer-events-none z-10" style="top:65%; left:15%;"><span class="bee-float-3 inline-block text-xl">🐝</span>
+   <div class="fixed pointer-events-none z-10" style="top:65%; left:15%;">
+    <span class="bee-float-3 inline-block text-xl">🐝</span>
    </div><!-- HERO -->
    <header class="relative overflow-hidden px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
     <div class="max-w-4xl mx-auto relative z-10">
@@ -104,17 +108,20 @@
    <section class="px-6 pb-16">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
      <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
-      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="75">0</span>%
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;">
+       <span class="counter" data-target="75">0</span>%
       </div>
       <p id="statPollination" class="mt-3" style="color: #6b6347;">das culturas dependem de polinizadores</p>
      </div>
      <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
-      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="30">0</span>%
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;">
+       <span class="counter" data-target="30">0</span>%
       </div>
       <p id="statProductivity" class="mt-3" style="color: #6b6347;">aumento médio na produtividade</p>
      </div>
      <div class="reveal rounded-2xl p-8 text-center shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
-      <div class="text-5xl font-bold font-display" style="color: #d4a017;"><span class="counter" data-target="170">0</span>k
+      <div class="text-5xl font-bold font-display" style="color: #d4a017;">
+       <span class="counter" data-target="170">0</span>k
       </div>
       <p id="statBiodiversity" class="mt-3" style="color: #6b6347;">espécies de plantas polinizadas por abelhas</p>
      </div>
@@ -124,7 +131,8 @@
     <div class="max-w-5xl mx-auto">
      <h2 class="font-display text-3xl md:text-4xl text-center reveal" style="color: #2d2a1e;">Benefícios da Integração</h2>
      <p class="text-center mt-3 mb-12 reveal" style="color: #6b6347;">Clique nos cartões para saber mais</p>
-     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Card 1 -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1 -->
       <div class="benefit-card reveal rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-lg" style="background-color: #fffdf5; border: 1px solid #e8dfc4;" onclick="toggleCard(this)">
        <div class="flex items-center gap-3 mb-4">
         <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style="background-color: rgba(212,160,23,0.15);">
@@ -199,15 +207,88 @@
       </div>
      </div>
     </div>
+   </section><!-- SUCCESS STORIES -->
+   <section class="px-6 py-16" style="background-color: rgba(212, 160, 23, 0.04);">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="font-display text-3xl md:text-4xl text-center reveal mb-3" style="color: #2d2a1e;">Histórias de Sucesso</h2>
+     <p class="text-center mb-12 reveal" style="color: #6b6347;">Conheça casos reais de transformação através da integração</p>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Story 1 -->
+      <div class="reveal rounded-2xl p-6 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+       <div class="flex items-center gap-2 mb-4"><span class="text-2xl">🥒</span>
+        <h3 id="storyTitle1" class="font-semibold text-lg" style="color: #2d2a1e;">Polinização em Cultivos de Alto Valor</h3>
+       </div>
+       <p class="text-sm mb-4" style="color: #6b6347;"><strong>Local:</strong> Fazenda Nova Olinda, Miracema do Tocantins (TO)</p>
+       <p class="text-sm leading-relaxed mb-4" style="color: #6b6347;">Integração de cultivo de moranga e abóbora cabutiá com apicultura profissional.</p>
+       <div class="rounded-lg p-3 mb-4" style="background-color: rgba(212,160,23,0.12);">
+        <p class="text-xs font-semibold mb-2" style="color: #d4a017;">📊 Resultado</p>
+        <p class="text-sm font-semibold" style="color: #2d2a1e;">+2 a 3 toneladas/hectare</p>
+        <p class="text-xs" style="color: #8a7e5e;">de abóbora adicional através da polinização eficiente</p>
+       </div>
+       <p class="text-xs leading-relaxed" style="color: #8a7e5e;">A presença das colmeias garantiu não apenas a qualidade dos frutos, mas também gerou receita adicional com a produção de mel, criando um modelo altamente lucrativo.</p>
+      </div><!-- Story 2 -->
+      <div class="reveal rounded-2xl p-6 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+       <div class="flex items-center gap-2 mb-4"><span class="text-2xl">🏪</span>
+        <h3 id="storyTitle2" class="font-semibold text-lg" style="color: #2d2a1e;">Verticalização e Turismo</h3>
+       </div>
+       <p class="text-sm mb-4" style="color: #6b6347;"><strong>Local:</strong> Estação do Mel, Pindamonhangaba (SP)</p>
+       <p class="text-sm leading-relaxed mb-4" style="color: #6b6347;">Operação de 1.200 colmeias transformada em negócio de alto valor agregado.</p>
+       <div class="rounded-lg p-3 mb-4" style="background-color: rgba(212,160,23,0.12);">
+        <p class="text-xs font-semibold mb-2" style="color: #d4a017;">🎯 Produtos</p>
+        <p class="text-sm" style="color: #2d2a1e;">Mel, própolis, pólen, vinhos de mel, cosméticos apícolas</p>
+       </div>
+       <p class="text-xs leading-relaxed" style="color: #8a7e5e;">Diversificação inteligente + turismo rural (dia de apicultor) = negócio sustentável e altamente lucrativo que preserva o meio ambiente local.</p>
+      </div><!-- Story 3 -->
+      <div class="reveal rounded-2xl p-6 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+       <div class="flex items-center gap-2 mb-4"><span class="text-2xl">🤝</span>
+        <h3 id="storyTitle3" class="font-semibold text-lg" style="color: #2d2a1e;">Apicultura Comunitária</h3>
+       </div>
+       <p class="text-sm mb-4" style="color: #6b6347;"><strong>Local:</strong> Amapá do Maranhão (MA)</p>
+       <p class="text-sm leading-relaxed mb-4" style="color: #6b6347;">Projeto revolucionário envolvendo toda a comunidade local (AAPAMA).</p>
+       <div class="rounded-lg p-3 mb-4" style="background-color: rgba(212,160,23,0.12);">
+        <p class="text-xs font-semibold mb-2" style="color: #d4a017;">💼 Investimento</p>
+        <p class="text-sm font-semibold" style="color: #2d2a1e;">R$ 180 mil</p>
+        <p class="text-xs" style="color: #8a7e5e;">com forte mobilização comunitária</p>
+       </div>
+       <p class="text-xs leading-relaxed" style="color: #8a7e5e;">Produção sustentável que beneficia tanto o ecossistema local quanto a renda de todos os agricultores envolvidos, provando que apicultura é viável em comunidades.</p>
+      </div>
+     </div><!-- Productivity comparison -->
+     <div class="reveal mt-12 rounded-2xl p-8 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
+      <h3 class="font-semibold text-xl mb-6 text-center" style="color: #2d2a1e;">Aumento de Produtividade por Cultura</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+       <div class="rounded-lg p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+        <p class="text-2xl mb-2">🌺</p>
+        <p class="text-sm font-semibold mb-2" style="color: #2d2a1e;">Maracujá</p>
+        <p class="text-2xl font-bold font-display" style="color: #d4a017;">+100%</p>
+       </div>
+       <div class="rounded-lg p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+        <p class="text-2xl mb-2">🍈</p>
+        <p class="text-sm font-semibold mb-2" style="color: #2d2a1e;">Melão</p>
+        <p class="text-2xl font-bold font-display" style="color: #d4a017;">+75%</p>
+       </div>
+       <div class="rounded-lg p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+        <p class="text-2xl mb-2">🍉</p>
+        <p class="text-sm font-semibold mb-2" style="color: #2d2a1e;">Melancia</p>
+        <p class="text-2xl font-bold font-display" style="color: #d4a017;">+75%</p>
+       </div>
+       <div class="rounded-lg p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
+        <p class="text-2xl mb-2">🫘</p>
+        <p class="text-sm font-semibold mb-2" style="color: #2d2a1e;">Feijão</p>
+        <p class="text-2xl font-bold font-display" style="color: #d4a017;">+10%</p>
+       </div>
+      </div>
+     </div>
+    </div>
    </section><!-- INTERACTIVE: How it works tabs -->
    <section class="px-6 py-16">
     <div class="max-w-4xl mx-auto reveal">
      <h2 class="font-display text-3xl md:text-4xl text-center mb-10" style="color: #2d2a1e;">Como Funciona</h2>
-     <div class="flex justify-center gap-2 mb-8 flex-wrap"><button class="tab-btn active px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #d4a017; border-bottom-color: #d4a017;" data-tab="tab1" onclick="switchTab('tab1', this)"> 🏡 Preparação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab2" onclick="switchTab('tab2', this)"> 📦 Instalação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab3" onclick="switchTab('tab3', this)"> 🔄 Manejo </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab4" onclick="switchTab('tab4', this)"> 🍯 Colheita </button>
+     <div class="flex justify-center gap-2 mb-8 flex-wrap">
+      <button class="tab-btn active px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #d4a017; border-bottom-color: #d4a017;" data-tab="tab1" onclick="switchTab('tab1', this)"> 🏡 Preparação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab2" onclick="switchTab('tab2', this)"> 📦 Instalação </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab3" onclick="switchTab('tab3', this)"> 🔄 Manejo </button> <button class="tab-btn px-5 py-2.5 rounded-t-lg font-medium text-sm" style="color: #6b6347;" data-tab="tab4" onclick="switchTab('tab4', this)"> 🍯 Colheita </button>
      </div>
      <div class="rounded-2xl p-8 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
       <div id="tab1" class="tab-content active">
-       <div class="flex items-start gap-4"><span class="text-4xl">🏡</span>
+       <div class="flex items-start gap-4">
+        <span class="text-4xl">🏡</span>
         <div>
          <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Preparação do Terreno</h3>
          <ul class="space-y-2 text-sm" style="color: #6b6347;">
@@ -220,7 +301,8 @@
        </div>
       </div>
       <div id="tab2" class="tab-content">
-       <div class="flex items-start gap-4"><span class="text-4xl">📦</span>
+       <div class="flex items-start gap-4">
+        <span class="text-4xl">📦</span>
         <div>
          <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Instalação das Colmeias</h3>
          <ul class="space-y-2 text-sm" style="color: #6b6347;">
@@ -233,7 +315,8 @@
        </div>
       </div>
       <div id="tab3" class="tab-content">
-       <div class="flex items-start gap-4"><span class="text-4xl">🔄</span>
+       <div class="flex items-start gap-4">
+        <span class="text-4xl">🔄</span>
         <div>
          <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Manejo Integrado</h3>
          <ul class="space-y-2 text-sm" style="color: #6b6347;">
@@ -246,7 +329,8 @@
        </div>
       </div>
       <div id="tab4" class="tab-content">
-       <div class="flex items-start gap-4"><span class="text-4xl">🍯</span>
+       <div class="flex items-start gap-4">
+        <span class="text-4xl">🍯</span>
         <div>
          <h3 class="font-semibold text-xl mb-3" style="color: #2d2a1e;">Colheita e Comercialização</h3>
          <ul class="space-y-2 text-sm" style="color: #6b6347;">
@@ -267,9 +351,11 @@
      <p class="text-center mb-10" style="color: #6b6347;">Descubra o potencial da integração na sua propriedade</p>
      <div class="rounded-2xl p-8 shadow-sm" style="background-color: #fffdf5; border: 1px solid #e8dfc4;">
       <div class="space-y-6">
-       <div><label for="hives" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Número de colmeias: <span id="hivesVal" class="font-bold" style="color: #d4a017;">10</span> </label> <input type="range" id="hives" min="1" max="100" value="10" class="w-full accent-amber-600" oninput="calculate()">
+       <div>
+        <label for="hives" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Número de colmeias: <span id="hivesVal" class="font-bold" style="color: #d4a017;">10</span> </label> <input type="range" id="hives" min="1" max="100" value="10" class="w-full accent-amber-600" oninput="calculate()">
        </div>
-       <div><label for="area" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Área cultivada (hectares): <span id="areaVal" class="font-bold" style="color: #d4a017;">5</span> </label> <input type="range" id="area" min="1" max="200" value="5" class="w-full accent-amber-600" oninput="calculate()">
+       <div>
+        <label for="area" class="block font-medium mb-2 text-sm" style="color: #2d2a1e;"> Área cultivada (hectares): <span id="areaVal" class="font-bold" style="color: #d4a017;">5</span> </label> <input type="range" id="area" min="1" max="200" value="5" class="w-full accent-amber-600" oninput="calculate()">
        </div>
        <div class="grid grid-cols-2 gap-4 pt-4" style="border-top: 1px solid #e8dfc4;">
         <div class="rounded-xl p-4 text-center" style="background-color: rgba(212,160,23,0.08);">
@@ -312,7 +398,10 @@
     stat_pollination: 'das culturas dependem de polinizadores',
     stat_productivity: 'aumento médio na produtividade',
     stat_biodiversity: 'espécies de plantas polinizadas por abelhas',
-    cta_text: 'Comece a Integrar'
+    cta_text: 'Comece a Integrar',
+    story_title_1: 'Polinização em Cultivos de Alto Valor',
+    story_title_2: 'Verticalização e Turismo',
+    story_title_3: 'Apicultura Comunitária'
   };
 
   function applyConfig(config) {
@@ -370,6 +459,9 @@
     if (el('statProductivity')) el('statProductivity').textContent = c('stat_productivity');
     if (el('statBiodiversity')) el('statBiodiversity').textContent = c('stat_biodiversity');
     if (el('ctaText')) el('ctaText').textContent = c('cta_text');
+    if (el('storyTitle1')) el('storyTitle1').textContent = c('story_title_1');
+    if (el('storyTitle2')) el('storyTitle2').textContent = c('story_title_2');
+    if (el('storyTitle3')) el('storyTitle3').textContent = c('story_title_3');
   }
 
   window.elementSdk.init({
@@ -400,6 +492,9 @@
       ['stat_productivity', config.stat_productivity || defaultConfig.stat_productivity],
       ['stat_biodiversity', config.stat_biodiversity || defaultConfig.stat_biodiversity],
       ['cta_text', config.cta_text || defaultConfig.cta_text],
+      ['story_title_1', config.story_title_1 || defaultConfig.story_title_1],
+      ['story_title_2', config.story_title_2 || defaultConfig.story_title_2],
+      ['story_title_3', config.story_title_3 || defaultConfig.story_title_3],
     ])
   });
 
@@ -467,5 +562,5 @@
   lucide.createIcons();
   calculate();
 </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fba7cdb9342de69',t:'MTc3ODc2Nzg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fba8430b439de69',t:'MTc3ODc2ODE0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
